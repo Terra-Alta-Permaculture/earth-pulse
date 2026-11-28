@@ -11,6 +11,7 @@ const PLANET_NAV = [
   { id: 'pulse', label: '◎ Your pulse' },
   { id: 'streams', label: '↕ Streams' },
   { id: 'maps', label: '🗺 Maps' },
+  { id: 'resonance', label: '⚡ Resonance' },
   { id: 'balance', label: '⚖ Balance' },
   { id: 'history', label: '📈 Trends' },
   { id: 'doughnut', label: '◉ Doughnut' },
@@ -33,6 +34,7 @@ import { DualMap } from './DualMap'
 import { LawTracker } from './LawTracker'
 import { SeedSovereignty } from './SeedSovereignty'
 import { SoilNotOil } from './SoilNotOil'
+import { EarthResonance } from './EarthResonance'
 import { ScenarioPanel } from './ScenarioPanel'
 import { AdvicePanel } from './AdvicePanel'
 
@@ -104,6 +106,12 @@ export function PlanetPulsePage({ live }: { live: LiveState }) {
           <Collapsible id="maps">
             <ErrorBoundary area="Maps">
               <DualMap />
+            </ErrorBoundary>
+          </Collapsible>
+
+          <Collapsible id="resonance">
+            <ErrorBoundary area="Earth's resonance">
+              <EarthResonance />
             </ErrorBoundary>
           </Collapsible>
 
