@@ -72,7 +72,7 @@ export function PlanetSound({
       )}
 
       <span className="ml-auto text-[0.6rem] text-sand-700">
-        An artistic rendering of the live data — warmer near balance, denser under strain
+        An artistic rendering of the live data over Earth’s 7.83 Hz resonance — warmer near balance, denser under strain
       </span>
     </section>
   )

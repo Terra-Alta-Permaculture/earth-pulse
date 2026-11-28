@@ -57,6 +57,7 @@ export class PlanetSoundEngine {
   private tensionGain!: GainNode
   private padGain!: GainNode
   private shimmerGain!: GainNode
+  private schumannGain!: GainNode
   private noiseGain!: GainNode
   private oscillators: OscillatorNode[] = []
   private noise: AudioBufferSourceNode | null = null
@@ -120,6 +121,35 @@ export class PlanetSoundEngine {
     this.padGain.disconnect()
     this.padGain.connect(padFilter)
     padFilter.connect(this.master)
+
+    // Earth's resonance: the Schumann fundamental (7.83 Hz) + its harmonics, the
+    // real planetary electromagnetic "heartbeat". They're infrasonic, so we shift
+    // the whole set up 3 octaves (×8) into the audible range while keeping the
+    // exact ratios — a steady, ever-present bed under the live data. Amplitude
+    // tapers with mode number, as it does in nature.
+    const SCHUMANN = [7.83, 14.3, 20.8, 27.3, 33.8]
+    const SCHUMANN_SHIFT = 8 // +3 octaves → audible
+    const schLevels = [0.09, 0.05, 0.035, 0.025, 0.018]
+    this.schumannGain = ctx.createGain()
+    this.schumannGain.gain.value = 0.55
+    SCHUMANN.forEach((hz, i) => {
+      osc(hz * SCHUMANN_SHIFT, 'sine', schLevels[i]).g.connect(this.schumannGain)
+    })
+    const schFilter = ctx.createBiquadFilter()
+    schFilter.type = 'lowpass'
+    schFilter.frequency.value = 420 // keep it a deep, warm foundation
+    this.schumannGain.connect(schFilter)
+    schFilter.connect(this.master)
+    // A slow "breath" so the resonance feels alive, not static.
+    const breath = ctx.createOscillator()
+    breath.type = 'sine'
+    breath.frequency.value = 0.12 // ~8-second swell
+    const breathDepth = ctx.createGain()
+    breathDepth.gain.value = 0.14
+    breath.connect(breathDepth)
+    breathDepth.connect(this.schumannGain.gain)
+    breath.start(now)
+    this.oscillators.push(breath)
 
     // Shimmer: regeneration adds high harmonics — "light" in the sound.
     const sh1 = osc(this.ROOT * 3, 'sine', 1)
