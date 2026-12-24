@@ -1,0 +1,12 @@
+# EarthPulse
+
+> A free live dashboard of the state of the planet and of the human systems pressing on it, showing degradation and regeneration side by side. No account, nothing to pay. Made by Terra Alta, a permaculture education centre in Sintra, Portugal.
+
+- Website: https://earthpulse.terralta.org (installable as an app)
+- Planet: live indicators, a daily briefing, a map of earthquakes and natural events, Kate Raworth's Doughnut, and a tracker of Rights of Nature and ecocide laws. Refreshed on each visit; the law tracker weekly.
+- World: 13 geopolitical forces with tension scores, plus panels on conflicts, gender equality, human rights, children's rights, Rights of Nature and animal rights. Refreshed weekly.
+- NOVA: the thinking behind the app, from the book NOVA by Pedro Valdjiu.
+- Act: regenerative events, quests and people nearby, through Emerge.
+- Data: NOAA, USGS, NASA, Open-Meteo, GBIF, iNaturalist, World Bank. Scenarios and advice are written by Claude, an AI model.
+
+Terra Alta: https://www.terralta.org

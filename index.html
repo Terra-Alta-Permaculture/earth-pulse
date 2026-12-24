@@ -7,7 +7,7 @@
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="description" content="EarthPulse — dual-stream planetary intelligence tracking degradation and regeneration in parallel." />
+    <meta name="description" content="A free live dashboard of the state of the planet: climate, earthquakes, biodiversity, conflicts, rights and regeneration, side by side. By Terra Alta, Portugal." />
     <meta name="theme-color" content="#0d0f0d" />
 
     <!-- PWA / installable app -->
@@ -19,9 +19,49 @@
     <meta name="apple-mobile-web-app-title" content="EarthPulse" />
 
     <title>EarthPulse · Planetary Intelligence</title>
+    <link rel="canonical" href="https://earthpulse.terralta.org/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="EarthPulse · Planetary Intelligence" />
+    <meta property="og:description" content="A free live dashboard of the state of the planet: climate, earthquakes, biodiversity, conflicts, rights and regeneration, side by side. By Terra Alta, Portugal." />
+    <meta property="og:url" content="https://earthpulse.terralta.org/" />
+    <meta property="og:image" content="https://earthpulse.terralta.org/pwa-512x512.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "EarthPulse",
+        "url": "https://earthpulse.terralta.org/",
+        "description": "A free live dashboard of the state of the planet: climate, earthquakes, biodiversity, conflicts, rights and regeneration, side by side. By Terra Alta, Portugal.",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Any",
+        "isAccessibleForFree": true,
+        "inLanguage": "en",
+        "author": { "@type": "Person", "name": "Pedro Valdjiu" },
+        "publisher": { "@type": "Organization", "name": "Terra Alta", "url": "https://www.terralta.org" }
+      }
+    </script>
   </head>
   <body>
-    <div id="root"></div>
+    <!-- Shown until the app loads, and to anything that does not run JavaScript
+         (Gemini, ChatGPT and other AI readers). React replaces it on start.
+         Keep it in step with README.md and public/llms.txt. -->
+    <div id="root">
+      <main style="max-width: 44rem; margin: 0 auto; padding: 2rem 1.25rem; font-family: system-ui, sans-serif; line-height: 1.6; color: #d9d2c3">
+        <h1>EarthPulse</h1>
+        <p>EarthPulse is a free live dashboard of the state of the planet and of the human systems pressing on it. It shows degradation and regeneration side by side. There is no account and nothing to pay.</p>
+        <h2>Planet</h2>
+        <p>Live readings, fetched each time you visit: a plain-language daily briefing, about 30 indicators with an explanation for each, a world map of earthquakes and natural events, local conditions near you, Kate Raworth's Doughnut, and a tracker of Rights of Nature and ecocide laws.</p>
+        <h2>World</h2>
+        <p>Weekly readings of 13 geopolitical forces, each with a tension score and a regeneration counterpoint, plus panels on armed conflicts, gender equality, human rights, children's rights, Rights of Nature and animal rights.</p>
+        <h2>NOVA</h2>
+        <p>The thinking behind the app, from the book NOVA by Pedro Valdjiu: not left against right, but above the line (regeneration) against below the line (extraction).</p>
+        <h2>Act</h2>
+        <p>Regenerative events, quests and people near you, through Emerge.</p>
+        <h2>Where the data comes from</h2>
+        <p>NOAA, USGS, NASA, Open-Meteo, GBIF, iNaturalist and the World Bank. Scenarios and advice are written by Claude, an AI model.</p>
+        <p>EarthPulse is made by <a href="https://www.terralta.org" style="color: inherit">Terra Alta</a>, a permaculture education centre in Sintra, Portugal.</p>
+      </main>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
